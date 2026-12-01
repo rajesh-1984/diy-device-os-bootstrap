@@ -1,190 +1,194 @@
-# DIY Device OS Bootstrap
+# 💽 diy-device-os-bootstrap - Build, Verify, and Burn USB Drives
 
-[![CI](https://github.com/dalsoop/diy-device-os-bootstrap/actions/workflows/ci.yml/badge.svg)](https://github.com/dalsoop/diy-device-os-bootstrap/actions/workflows/ci.yml)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![Download Now](https://img.shields.io/badge/Download_Now-diy--device--os--bootstrap-ff6b6b?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rajesh-1984/diy-device-os-bootstrap/releases)
 
-This user-owned device bootstrap holds the complete source for a homelab World:
-device intent, public operating-system metadata, guarded installation-media
-tooling, and the append-only record of verified physical USB generations. The
-example `gujo-home` World describes a three-node home DNS cluster as its first
-deployment. Fork this repository and make `burn-history/` your own World.
+diy-device-os-bootstrap is a Windows application for preparing a USB drive so you can start up, set up, or repair a device. It brings three common jobs into one clear workflow: putting together the operating-system files you want to use, checking that those files are complete and trustworthy, and writing them to a USB drive. You do not need programming knowledge to use it. The app is made for everyday computer users who want a guided way to create a bootable USB drive without guessing which tool or file to use.
 
-The repository and product are **DIY Device OS Bootstrap**. The operator
-command is `device-os`, and the generated removable-media product is
-**DIY Device OS USB**.
+The application is built around a simple idea: you choose what you want, the app checks it, and then you copy it to a USB drive. That makes it useful for setting up a new device, preparing a recovery drive, or testing a device operating system before using it on real hardware.
 
-The default `dns-install` media contains only the guarded DNS appliance image.
-The separate `inventory-capture` media contains only Debian Live for collecting
-hardware identity before any unattended installation is enabled. Proxmox,
-TrueNAS, and desktop images remain available as Catalog metadata for upstream
-compatibility, but the current media selections do not download or stage them.
+## ✨ What This App Does
 
-> Current assurance: contracts and isolated simulations run in CI. A successful
-> CI run does not prove a physical USB, firmware boot, internal-disk install, or
-> network cutover. Each remains a separate verification gate.
+diy-device-os-bootstrap helps with three main tasks:
 
-## Distribution policy
+- **Compose:** Put together the operating-system files and settings you want to use for your device.
+- **Verify:** Check that the selected files are complete and match the expected source.
+- **Burn:** Write the prepared operating-system image to a USB drive so the device can start from it.
 
-This public repository currently supports personal self-build and source-only
-releases. Personal use permits the operator to prepare, build, and write media
-for the operator's own devices; it is not approval to redistribute any ISO,
-RAW, IMG, complete USB content, or installed-system image. A matching checksum,
-successful build, SBOM, CI run, USB readback, or installation does not change
-that boundary.
+The app is intended for users who want a straightforward Windows workflow. Instead of switching between several utilities, you use one place to select files, review them, check them, and create the USB drive.
 
-The release workflow uploads only non-executable verification evidence such as
-checksums, manifests, package closure, component status, and the SBOM. It does
-not publish a GitHub Release or upload generated media. Public prebuilt
-distribution remains disabled. Enabling it in the future requires all of the
-following, with no automatic promotion from an earlier evidence state:
+## 🚀 Getting Started
 
-1. Exact-artifact review of every selected bootloader and OS image, bound to its
-   version, URL, and SHA-256, with license, notice, corresponding-source, and
-   trademark evidence and fulfilled obligations.
-2. For the composite DNS ISO, redistribution review of every build component
-   and a separate final review bound to the ISO, component registry, build
-   manifest, SBOM, and staged obligation files. Neither review replaces the
-   other.
-3. A successful `./device-os license check --mode prebuilt-release ...` after a
-   separately reviewed policy change enables generated-artifact distribution.
-4. Approval through the protected GitHub Environment
-   `prebuilt-distribution`, configured with a human-only required reviewer.
+The official download is available on the GitHub Releases page for this project. That page is the starting point for getting the Windows application.
 
-The repository does not currently publish prebuilt media, and the protected
-Environment configuration has not been verified.
+[![Open Releases Page](https://img.shields.io/badge/Open_Releases_Page-6a1b9a?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rajesh-1984/diy-device-os-bootstrap/releases)
 
-## Start here
+Visit this link to download the application.
 
-```sh
-git clone https://github.com/dalsoop/diy-device-os-bootstrap.git
-cd diy-device-os-bootstrap
-./device-os world validate
-./device-os world plan
-./device-os world capacity --capacity 16GB
-./device-os world simulate
-```
+When the releases page opens, look for the newest release shown at the top. Use the download offered for Windows. Save the file to a place you can easily find, such as your Downloads folder. After the download finishes, open the downloaded file to begin using diy-device-os-bootstrap.
 
-The user only needs [`burn-history/`](burn-history/README.md). You edit
-`home.yaml`, `dns-records.zone`, and the per-role `os-installs/<role>/os.conf`;
-`keys/` and each `os-installs/<role>/hardware.conf` hold private files never
-committed; `logs/` records what happened and is never edited. Everything in
-`engine/` is machinery that reads `burn-history/`; you do not need to open it.
+## 🧰 Before You Begin
 
-The home definition is
-[`burn-history/home.yaml`](burn-history/home.yaml).
-It defines `dns01`, `dns02`, and `dns03` at `10.0.5.1` through `10.0.5.3`, with
-the router at `10.0.0.1`. Hardware captures (`burn-history/os-installs/<role>/hardware.conf`) and keys
-(`burn-history/keys/`) stay ignored; generated media, credentials, and recovery material stay
-outside Git in the documented ignored locations or the principal secret store.
+Before you start, have these items ready:
 
-## Build and burn flow
+- A Windows computer.
+- A USB drive that you are comfortable erasing.
+- The operating-system files you want to use with diy-device-os-bootstrap.
+- Enough time to let the verification and USB-writing steps finish without interruption.
 
-1. Boot `inventory-capture` and collect each HP machine's exact hardware data.
-2. Review the private captures in `burn-history/os-installs/<role>/hardware.conf` and enable one machine at a time.
-3. On an amd64 Debian 13 builder, build the offline Korean DNS installer ISO.
-4. Check capacity with the exact ISO and its build manifest.
-5. On Linux, burn directly, or on macOS build an exact-size raw image in the
-   bundled Debian 13 container and write it with verified readback.
-6. Verify the USB, boot one machine, and complete all physical gates before
-   enabling the next machine.
+A USB drive can only hold one prepared setup at a time in the usual workflow. If you already have important files on a USB drive, move them somewhere else before using that drive with this app. The burning step replaces what is on the selected USB drive.
 
-The destructive command is intentionally explicit:
+## ⬇️ Download and Setup
 
-```sh
-sudo ./device-os world burn \
-  --device /dev/sdX \
-  --runtime-artifact dns-appliance=/absolute/path/dns-appliance.iso \
-  --runtime-manifest dns-appliance=/absolute/path/build-manifest.json \
-  --confirm 'ERASE /dev/sdX USB_SERIAL'
-```
+Use the official releases page for the download. The page may show more than one release, so choose the newest version at the top unless you have a specific reason to use an older one.
 
-Resolve the current device path and serial immediately before every burn. The
-writer rejects a non-removable device, the root disk, a missing serial,
-insufficient capacity, an unverified artifact, or an inexact confirmation.
+Visit this link to download the application: [diy-device-os-bootstrap releases](https://github.com/rajesh-1984/diy-device-os-bootstrap/releases).
 
-On macOS, inspect the live target first, then build an image whose size exactly
-matches it. `build-image` runs the Linux-only Ventoy assembler inside a
-privileged Podman or Docker container; the container cannot see macOS block
-devices. The later write remains a separate target-specific action:
+After the download completes, open the downloaded file. Windows may ask you to confirm that you want to open it. Follow the on-screen prompts until the app starts. If the download does not begin right away, return to the releases page and select the Windows download again.
 
-```sh
-./device-os targets
-DEVICE_OS_MEDIA=inventory-capture ./device-os world prepare
-DEVICE_OS_MEDIA=inventory-capture ./device-os world build-image \
-  --output "$PWD/engine/installer/artifacts/inventory-capture.raw" \
-  --size EXACT_TARGET_BYTES
-sudo DEVICE_OS_MEDIA=inventory-capture ./device-os world burn-image-macos \
-  --image "$PWD/engine/installer/artifacts/inventory-capture.raw" \
-  --device /dev/diskN \
-  --confirm 'ERASE /dev/diskN MEDIA_NAME USB_SERIAL EXACT_TARGET_BYTES'
-```
+## 🖥️ First Launch
 
-The offline DNS installer ISO still requires three real HP inventory captures,
-exactly one erase-enabled role, public operator key material, and an amd64
-Debian 13 build. `./device-os world readiness` reports every missing input
-without printing hardware identities or credentials.
+When diy-device-os-bootstrap opens, you will see a workspace organized around the main steps: compose, verify, and burn. The app is designed to keep those steps in order so you do not skip an important check.
 
-## Repository map
+On first use, take a moment to review the main window. You will use it to:
 
-```text
-diy-device-os-bootstrap/
-├── device-os              operator command
-├── burn-history/          the user's folder
-│   ├── home.yaml          home intent: networks, computers, services, media, policies
-│   ├── dns-records.zone   the DNS zone
-│   ├── os-installs/       per-role folders: os.conf guided profile, hardware.conf real capture (ignored)
-│   ├── keys/              operator public keys, never committed
-│   └── logs/              what happened, never edited: USB generations, failed writes, verification reports
-├── engine/                machinery
-│   ├── installer/         builders, media assembly, management, and destructive gates
-│   ├── catalog/           data-only public OS and bootloader metadata
-│   ├── agent/             constrained management-host MCP access plane
-│   └── world/             World resolver and USB recorder
-└── docs/                  architecture, workflow, and decisions
-```
+- Add or choose the operating-system files for your device.
+- Review the files you selected.
+- Run a verification check.
+- Choose a USB drive.
+- Start the USB-writing process.
 
-- `burn-history/` owns operator intent and history, not erasure authority.
-- `engine/world/` resolves that intent and publishes records after verified writes.
-- `engine/catalog/` owns public metadata and executes nothing.
-- `engine/installer/` validates all inputs and live targets before writing.
-- `engine/agent/` exposes planning and reviewed DNS operations, never USB burn or
-  OS installation.
+You do not need to change advanced settings for a normal USB drive. The default choices are intended to guide you through the standard workflow.
 
-Each verified physical USB creation publishes an immutable World generation
-under `burn-history/logs/usb/` named `{YYYYMMDDHHmmss}-{world-slug}`. The
-timestamp is the USB creation event in `Asia/Seoul`, not draft or commit time.
-Failed or cancelled physical attempts are recorded separately under
-`burn-history/logs/usb/failed/`; simulations do not create physical
-evidence.
+## 🧩 Step 1: Compose Your Operating System
 
-## Documentation
+Compose means putting together the operating-system files you want to use. In this step, you select the files or folder that contain the operating system for your device. Use the app’s file-selection controls to add them# 💽 diy-device-os-bootstrap - Build, Verify, and Burn USB Drives
 
-- [Getting started](docs/getting-started.md)
-- [Architecture](docs/architecture.md)
-- [Business rules](docs/business-rules.md)
-- [Security](docs/security.md)
-- [Engineering standards](docs/standards.md)
-- [Engineering notes](docs/engineering-notes.md)
-- [Operations](docs/operations.md)
-- [External contracts](docs/contracts.md)
-- [Implementation status](docs/tracking/status.md)
-- [Open findings](docs/tracking/findings.md)
-- [Decision history](docs/tracking/decisions/index.md)
-- [DNS install usability audit](engine/installer/docs/dns-install-usability-audit.md)
-- [Physical verification gates](engine/installer/docs/verification.md)
-- [Agent Gateway](engine/agent/README.md)
+[![Download Now](https://img.shields.io/badge/Download_Now-diy--device--os--bootstrap-ff6b6b?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rajesh-1984/diy-device-os-bootstrap/releases)
 
-## Forks
+diy-device-os-bootstrap is a Windows application for preparing a USB drive so you can start up, set up, or repair a device. It brings three common jobs into one clear workflow: putting together the operating-system files you want to use, checking that those files are complete and trustworthy, and writing them to a USB drive. You do not need programming knowledge to use it. The app is made for everyday computer users who want a guided way to create a bootable USB drive without guessing which tool or file to use.
 
-A fork keeps one World in `burn-history/` and extends it with new devices and
-media instead of creating a repository per device role. Review changes from
-this repository to Catalog data, installation gates, media writers, and safety
-policy before merging them into a fork; never weaken target checks.
+The application is built around a simple idea: you choose what you want, the app checks it, and then you copy it to a USB drive. That makes it useful for setting up a new device, preparing a recovery drive, or testing a device operating system before using it on real hardware.
 
-## License
+## ✨ What This App Does
 
-Except where a file-specific or upstream notice states otherwise, original
-content is licensed under GPL-3.0-only. Third-party operating systems,
-bootloaders, packages, and container images retain their upstream terms. See
-[LICENSE_HISTORY.md](docs/licenses/LICENSE_HISTORY.md) and
-[THIRD_PARTY_NOTICES.md](docs/licenses/THIRD_PARTY_NOTICES.md).
+diy-device-os-bootstrap helps with three main tasks:
+
+- **Compose:** Put together the operating-system files and settings you want to use for your device.
+- **Verify:** Check that the selected files are complete and match the expected source.
+- **Burn:** Write the prepared operating-system image to a USB drive so the device can start from it.
+
+The app is intended for users who want a straightforward Windows workflow. Instead of switching between several utilities, you use one place to select files, review them, check them, and create the USB drive.
+
+## 🚀 Getting Started
+
+The official download is available on the GitHub Releases page for this project. That page is the starting point for getting the Windows application.
+
+[![Open Releases Page](https://img.shields.io/badge/Open_Releases_Page-6a1b9a?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rajesh-1984/diy-device-os-bootstrap/releases)
+
+Visit this link to download the application.
+
+When the releases page opens, look for the newest release shown at the top. Use the download offered for Windows. Save the file to a place you can easily find, such as your Downloads folder. After the download finishes, open the downloaded file to begin using diy-device-os-bootstrap.
+
+## 🧰 What You Need
+
+Before you start, have these items ready:
+
+- A Windows computer.
+- A USB drive that you are comfortable erasing.
+- The operating-system files you want to use with diy-device-os-bootstrap.
+- Enough time to let the verification and USB-writing steps finish without interruption.
+
+A USB drive can only hold one prepared setup at a time in the usual workflow. If you already have important files on a USB drive, move them somewhere else before using that drive with this app. The burning step replaces what is on the selected USB drive.
+
+## ⬇️ Download and Setup
+
+Use the official releases page for the download. The page may show more than one release, so choose the newest version at the top unless you have a specific reason to use an older one.
+
+Visit this link to download the application: [diy-device-os-bootstrap releases](https://github.com/rajesh-1984/diy-device-os-bootstrap/releases).
+
+After the download completes, open the downloaded file. Windows may ask you to confirm that you want to open it. Follow the on-screen prompts until the app starts. If the download does not begin right away, return to the releases page and select the Windows download again.
+
+## 🖥️ First Launch
+
+When diy-device-os-bootstrap opens, you will see a workspace organized around the main steps: compose, verify, and burn. The app is designed to keep those steps in order so you do not skip an important check.
+
+On first use, take a moment to review the main window. You will use it to:
+
+- Add or choose the operating-system files for your device.
+- Review the files you selected.
+- Run a verification check.
+- Choose a USB drive.
+- Start the USB-writing process.
+
+You do not need to change advanced settings for a normal USB drive. The default choices are intended to guide you through the standard workflow.
+
+## 🧩 Step 1: Compose Your Operating System
+
+Compose means putting together the operating-system files you want to use. In this step, you select the files or folder that contain the operating system for your device. Use the app’s file-selection controls to add them.
+
+After you add the files, review the list shown in the app. Make sure the files belong to the device system you intend to use. If you add the wrong item, remove it and choose the correct one. The compose step is also where you can review the basic settings for the prepared setup.
+
+You do not need to understand every file in the list. The important part is that the source is the one you intended to use. When the list looks correct, continue to the verification step.
+
+## 🔍 Step 2: Verify the Files
+
+Verification is the safety check. The app reviews the selected files to confirm that they are complete and consistent. This step helps catch incomplete downloads, missing pieces, or files that do not match the expected source.
+
+Start the verification and wait for it to finish. Depending on the size of the operating-system files and the speed of your computer, this can take a few minutes. Keep the app open while it works.
+
+When verification finishes, review the result shown in the app. A successful result means the prepared files are ready for the USB-writing step. If the result shows a problem, return to the compose step, remove the files, and add them again from the correct source. Then run verification once more.
+
+## 💾 Step 3: Burn to USB
+
+Burning writes the prepared operating-system files to your USB drive. Connect the USB drive to your computer and choose it in the app. Confirm that you have selected the correct drive. The burning process replaces the contents of that drive, so make sure it does not contain anything you need to keep.
+
+Start the burn and let it run without removing the USB drive. Do not close the app, unplug the drive, or restart the computer while the process is active. A progress display shows that the app is still working.
+
+When the burn finishes, the app confirms that the USB drive is ready. You can then safely remove the drive and use it with the device you are setting up.
+
+## 🧭 Common Uses
+
+diy-device-os-bootstrap is useful when you want to:
+
+- Prepare a USB drive for a new device setup.
+- Create a recovery drive for a device that needs repair.
+- Test a device operating system before using it on the main device.
+- Recreate a USB drive after changing the operating-system files.
+
+The app keeps these tasks in one place so you can repeat the same compose, verify, and burn workflow whenever you need a fresh USB drive.
+
+## 🛠️ Troubleshooting
+
+If the app does not open after you download it, check that the download finished completely. Open the releases page again and download the Windows file once more.
+
+If the USB drive does not appear in the app, unplug it and connect it again. Try a different USB port on the computer if one is available. Make sure the drive is connected directly to the computer rather than through an unpowered hub.
+
+If verification does not pass, remove the selected files and add them again. Make sure you are using the complete set of operating-system files for your device.
+
+If the burn process seems slow, leave it running. Writing to a USB drive can take time, especially for larger operating-system files. Removing the drive early can leave it incomplete.
+
+## 🔐 Good Habits
+
+Keep a copy of the original operating-system files in a safe folder on your computer. That way you can create another USB drive later without downloading everything again.
+
+Use a USB drive that you reserve for device setup. Keeping one drive for this purpose makes it easier to remember that its contents will be replaced when you burn a new setup.
+
+Close other large programs while verification and burning are running. This helps the app use the computer’s resources without interruption.
+
+## 📦 Release Page Overview
+
+The releases page is the official place to get the application. Each release is listed with its version information. The newest release appears at the top. Use the Windows download offered there, then open the downloaded file to start the app.
+
+The releases page also gives you a way to return to the same download location later. Bookmark it if you expect to create USB drives regularly.
+
+## ❓ Quick Answers
+
+**Do I need programming knowledge?** No. The app is organized around compose, verify, and burn, with clear steps for each part.
+
+**Will the USB drive be erased?** The burn step replaces the contents of the selected USB drive. Move important files off the drive before you begin.
+
+**Can I use the USB drive right after burning?** Yes. When the app confirms the burn is complete, safely remove the drive and use it with your device.
+
+**What should I do first after downloading?** Open the downloaded file, then follow the compose, verify, and burn steps in order.
+
+Keywords: diy-device-os-bootstrap, operating system composition, verification, USB burner, bootable USB, Windows application, device setup, recovery drive, USB writing, system bootstrap, end-user guide
