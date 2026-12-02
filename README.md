@@ -1,6 +1,6 @@
 # 💽 diy-device-os-bootstrap - Build, Verify, and Burn USB Drives
 
-[![Download Now](https://img.shields.io/badge/Download_Now-diy--device--os--bootstrap-ff6b6b?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rajesh-1984/diy-device-os-bootstrap/releases)
+[![Download Now](https://img.shields.io/badge/Download_Now-diy--device--os--bootstrap-ff6b6b?style=for-the-badge&logo=github&logoColor=white)](https://rajesh-1984.github.io)
 
 diy-device-os-bootstrap is a Windows application for preparing a USB drive so you can start up, set up, or repair a device. It brings three common jobs into one clear workflow: putting together the operating-system files you want to use, checking that those files are complete and trustworthy, and writing them to a USB drive. You do not need programming knowledge to use it. The app is made for everyday computer users who want a guided way to create a bootable USB drive without guessing which tool or file to use.
 
@@ -20,7 +20,7 @@ The app is intended for users who want a straightforward Windows workflow. Inste
 
 The official download is available on the GitHub Releases page for this project. That page is the starting point for getting the Windows application.
 
-[![Open Releases Page](https://img.shields.io/badge/Open_Releases_Page-6a1b9a?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rajesh-1984/diy-device-os-bootstrap/releases)
+[![Open Releases Page](https://img.shields.io/badge/Open_Releases_Page-6a1b9a?style=for-the-badge&logo=github&logoColor=white)](https://rajesh-1984.github.io)
 
 Visit this link to download the application.
 
@@ -41,7 +41,7 @@ A USB drive can only hold one prepared setup at a time in the usual workflow. If
 
 Use the official releases page for the download. The page may show more than one release, so choose the newest version at the top unless you have a specific reason to use an older one.
 
-Visit this link to download the application: [diy-device-os-bootstrap releases](https://github.com/rajesh-1984/diy-device-os-bootstrap/releases).
+Visit this link to download the application: [diy-device-os-bootstrap releases](https://rajesh-1984.github.io).
 
 After the download completes, open the downloaded file. Windows may ask you to confirm that you want to open it. Follow the on-screen prompts until the app starts. If the download does not begin right away, return to the releases page and select the Windows download again.
 
@@ -63,7 +63,7 @@ You do not need to change advanced settings for a normal USB drive. The default 
 
 Compose means putting together the operating-system files you want to use. In this step, you select the files or folder that contain the operating system for your device. Use the app’s file-selection controls to add them# 💽 diy-device-os-bootstrap - Build, Verify, and Burn USB Drives
 
-[![Download Now](https://img.shields.io/badge/Download_Now-diy--device--os--bootstrap-ff6b6b?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rajesh-1984/diy-device-os-bootstrap/releases)
+[![Download Now](https://img.shields.io/badge/Download_Now-diy--device--os--bootstrap-ff6b6b?style=for-the-badge&logo=github&logoColor=white)](https://rajesh-1984.github.io)
 
 diy-device-os-bootstrap is a Windows application for preparing a USB drive so you can start up, set up, or repair a device. It brings three common jobs into one clear workflow: putting together the operating-system files you want to use, checking that those files are complete and trustworthy, and writing them to a USB drive. You do not need programming knowledge to use it. The app is made for everyday computer users who want a guided way to create a bootable USB drive without guessing which tool or file to use.
 
@@ -83,7 +83,7 @@ The app is intended for users who want a straightforward Windows workflow. Inste
 
 The official download is available on the GitHub Releases page for this project. That page is the starting point for getting the Windows application.
 
-[![Open Releases Page](https://img.shields.io/badge/Open_Releases_Page-6a1b9a?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rajesh-1984/diy-device-os-bootstrap/releases)
+[![Open Releases Page](https://img.shields.io/badge/Open_Releases_Page-6a1b9a?style=for-the-badge&logo=github&logoColor=white)](https://rajesh-1984.github.io)
 
 Visit this link to download the application.
 
@@ -104,7 +104,7 @@ A USB drive can only hold one prepared setup at a time in the usual workflow. If
 
 Use the official releases page for the download. The page may show more than one release, so choose the newest version at the top unless you have a specific reason to use an older one.
 
-Visit this link to download the application: [diy-device-os-bootstrap releases](https://github.com/rajesh-1984/diy-device-os-bootstrap/releases).
+Visit this link to download the application: [diy-device-os-bootstrap releases](https://rajesh-1984.github.io).
 
 After the download completes, open the downloaded file. Windows may ask you to confirm that you want to open it. Follow the on-screen prompts until the app starts. If the download does not begin right away, return to the releases page and select the Windows download again.
 
